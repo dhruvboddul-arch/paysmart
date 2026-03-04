@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pay Smart: Awareness Tips</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ========================================= */
+        /* 1. GLOBAL THEME STYLES (PAY SMART)       */
+        /* ========================================= */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            line-height: 1.6; 
+            color: #333; 
+            /* Rainbow Animated Background */
+            background: url(https://www.shutterstock.com/image-photo/warning-alert-online-payment-scam-600nw-2647142291.jpg) no-repeat center/cover fixed, 
+                        linear-gradient(45deg, #ff9a9e, #fecfef, #a8edea, #fed6e3, #d299c2, #fef9d7); 
+            background-size: 400% 400%; 
+            animation: bgRainbow 15s ease infinite; 
+            min-height: 100vh; 
+        }
+        @keyframes bgRainbow { 
+            0% { background-position: 0% 50%; } 
+            50% { background-position: 100% 50%; } 
+            100% { background-position: 0% 50%; } 
+        }
+        
+        /* Header */
+        header { 
+            background: linear-gradient(135deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #ffeaa7, #dda0dd); 
+            color: white; 
+            padding: 1rem; 
+            position: sticky; 
+            top: 0; 
+            z-index: 100; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1); 
+            border-bottom: 3px solid #ff6b6b; 
+            animation: headerGlow 3s infinite alternate; 
+        }
+        @keyframes headerGlow { 
+            0% { box-shadow: 0 2px 10px rgba(255, 107, 107, 0.5); } 
+            100% { box-shadow: 0 2px 10px rgba(78, 205, 196, 0.5); } 
+        }
+        header .container { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; }
+        header h1 {
+            color: white;
+            font-size: 3rem;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            letter-spacing: 1.5px;
+            text-shadow: 0 0 10px rgba(255,255,255,0.4), 0 0 20px rgba(78,205,196,0.6);
+        }
+        
+        /* Section */
+        section { 
+            padding: 4rem 2rem; 
+            max-width: 1400px; 
+            margin: 2rem auto; 
+            background: linear-gradient(135deg, #f9f9f9, #e0e0e0, #d1ecf1, #f8d7da, #fff3cd, #d4edda); 
+            border-radius: 15px; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1); 
+            position: relative; 
+            overflow: hidden; 
+            animation: sectionColor 5s infinite alternate; 
+            display: block; 
+        }
+        @keyframes sectionColor { 
+            0% { background: linear-gradient(135deg, #f9f9f9, #e0e0e0, #d1ecf1, #f8d7da, #fff3cd, #d4edda); } 
+            100% { background: linear-gradient(135deg, #d4edda, #fff3cd, #f8d7da, #d1ecf1, #e0e0e0, #f9f9f9); } 
+        }
+        section::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(45deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1)); z-index: -1; }
+        section h2 { text-align: center; color: #ff6b6b; margin-bottom: 2rem; font-size: 2.5rem; position: relative; text-shadow: 1px 1px 2px rgba(0,0,0,0.3); }
+        section h2::after { content: ''; display: block; width: 100px; height: 4px; background: linear-gradient(135deg, #ff6b6b, #4ecdc4, #45b7d1); margin: 10px auto; border-radius: 2px; }
+        
+        /* Grid & Cards */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .card { 
+            background: linear-gradient(135deg, #ffffff, #f8f9fa, #e9ecef, #dee2e6, #f1f3f4, #e8f5e8); 
+            padding: 1.5rem; 
+            border-radius: 15px; 
+            text-align: center; 
+            transition: transform 0.3s, box-shadow 0.3s; 
+            position: relative; 
+            overflow: hidden; 
+            animation: cardBounce 2s infinite alternate; 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        @keyframes cardBounce { 0% { transform: translateY(0); } 100% { transform: translateY(-5px); } }
+        .card::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: linear-gradient(45deg, transparent, rgba(255, 107, 107, 0.1), transparent); transform: rotate(45deg); transition: transform 0.5s; pointer-events: none;}
+        .card:hover::before { transform: rotate(45deg) translate(50%, 50%); }
+        .card:hover { transform: translateY(-15px) rotate(2deg); box-shadow: 0 12px 30px rgba(0,0,0,0.3); }
+        
+        /* Lists */
+        .dos-donts-list { text-align: left; padding-left: 0; list-style: none; }
+        .dos-donts-list li { padding: 8px 0; font-size: 1.1rem; color: #444; display: flex; align-items: center; }
+        .dos-donts-list li i { margin-right: 10px; width: 20px; }
+        .text-green { color: #2ecc71; }
+        .text-red { color: #e74c3c; }
+        .steps-ol { text-align: left; padding-left: 20px; font-size: 1.15rem; line-height: 1.8; color: #444; }
+        .steps-ol li { margin-bottom: 10px; }
+
+        /* Video Styles */
+        .video-action-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; margin-top: 2rem; max-width: 700px; margin-left: auto; margin-right: auto; }
+        .video-card { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 8px 20px rgba(0,0,0,0.1); transition: transform 0.3s ease, box-shadow 0.3s ease; position: relative; text-decoration: none; color: inherit; display: block; }
+        .video-card:hover { transform: translateY(-8px); box-shadow: 0 15px 35px rgba(0,0,0,0.2); }
+        .video-thumb-container { position: relative; width: 100%; padding-top: 56.25%; background: #000; overflow: hidden; }
+        .video-thumb-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.8; transition: opacity 0.3s; }
+        .video-card:hover .video-thumb-img { opacity: 1; }
+        .play-icon-big { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 80px; height: 80px; background: rgba(255, 107, 107, 0.9); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 35px; box-shadow: 0 0 20px rgba(0,0,0,0.5); transition: transform 0.3s; }
+        .video-card:hover .play-icon-big { transform: translate(-50%, -50%) scale(1.1); background: #ff6b6b; }
+        .video-info { padding: 1.5rem; }
+        .video-info h4 { color: #333; margin-bottom: 0.5rem; font-size: 1.4rem; }
+        .video-info p { color: #666; font-size: 1rem; line-height: 1.4; }
+
+        /* Footer */
+        .pay-footer {
+          background: linear-gradient(135deg, #0f172a, #0b3c5d);
+          color: #e5e7eb;
+          padding: 55px 20px 20px;
+          margin-top: 60px;
+        }
+        .footer-container {
+          max-width: 1200px;
+          margin: auto;
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+          gap: 30px;
+        }
+        .footer-box h3, .footer-box h4 { color: #38bdf8; margin-bottom: 12px; }
+        .footer-box p { font-size: 0.95rem; line-height: 1.6; color: #cbd5e1; }
+        .social-links { display: flex; gap: 14px; font-size: 1.4rem; }
+        .social-links a {
+          width: 42px; height: 42px;
+          background: rgba(255,255,255,0.08);
+          display: flex; align-items: center; justify-content: center;
+          border-radius: 50%;
+          transition: all 0.3s ease;
+          color: #e5e7eb; text-decoration: none;
+        }
+        .social-links a:hover { background: #38bdf8; color: #0f172a; transform: translateY(-4px); }
+        .footer-bottom {
+          text-align: center;
+          margin-top: 35px; padding-top: 15px;
+          border-top: 1px solid rgba(255,255,255,0.15);
+          font-size: 0.85rem; color: #94a3b8;
+        }
+
+        /* ========================================= */
+        /* 2. DIAGRAM CSS (CENTERED & ANIMATED)     */
+        /* ========================================= */
+        .diagram-wrapper {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border-radius: 20px;
+            padding: 40px 20px;
+            margin: 3rem auto;
+            /* Use Flexbox to perfectly center the inner content */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 800px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+            position: relative;
+            overflow: visible; /* Changed to visible to ensure shadows/glows aren't clipped */
+            border: 2px solid rgba(78, 205, 196, 0.3);
+        }
+
+        .diagram-container-context {
+            --primary: #ff6b6b;   /* Pay Smart Red */
+            --secondary: #4ecdc4; /* Pay Smart Teal */
+            --accent: #ffeaa7;    /* Pay Smart Yellow */
+            --text-main: #f8fafc; 
+        }
+
+        .diagram-container-context {
+            font-family: 'Space Grotesk', sans-serif;
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+
+        .diagram-title {
+            text-align: center; 
+            color: var(--secondary); 
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.8rem; 
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px rgba(78, 205, 196, 0.5);
+            z-index: 10;
+        }
+
+        .inner-diagram-box {
+            position: relative;
+            width: 100%;
+            /* Ensure it has a fixed aspect ratio height */
+            height: 600px; 
+            max-width: 600px; 
+            margin: 0 auto;
+            /* Flex center is redundant now because we use absolute centering, 
+               but good for fallback */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* BASE HEXAGON STYLES */
+        .hex {
+            position: absolute;
+            /* CRITICAL FIX: All hexes start from the center of the container */
+            top: 50%;
+            left: 50%;
+            /* We use transform on specific classes to move them out */
+            transform: translate(-50%, -50%);
+            
+            background-color: rgba(78, 205, 196, 0.15); 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            z-index: 10;
+            box-shadow: 0 0 15px rgba(78, 205, 196, 0.2);
+            border: 1px solid var(--secondary);
+            transition: all 0.3s ease;
+        }
+
+        .center-hex {
+            width: 180px;
+            height: 200px;
+            font-size: 1.1rem;
+            z-index: 20;
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid var(--primary); 
+            box-shadow: 0 0 30px rgba(255, 107, 107, 0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-family: 'Fredoka', sans-serif;
+            color: var(--accent);
+            line-height: 1.2;
+            animation: pulse-center 3s infinite ease-in-out;
+        }
+
+        @keyframes pulse-center {
+            0% { box-shadow: 0 0 20px rgba(255, 107, 107, 0.3); transform: translate(-50%, -50%) scale(1); }
+            50% { box-shadow: 0 0 50px rgba(255, 107, 107, 0.6); transform: translate(-50%, -50%) scale(1.05); }
+            100% { box-shadow: 0 0 20px rgba(255, 107, 107, 0.3); transform: translate(-50%, -50%) scale(1); }
+        }
+
+        .outer-hex {
+            width: 120px;
+            height: 140px;
+            font-size: 2rem;
+            background: rgba(0, 0, 0, 0.6);
+        }
+        
+        /* Positioning: Based on 600x600 box, center is 300,300. 
+           Radius approx 210px vertically, 180px horizontally. 
+           We keep the translate(-50%, -50%) and add the offset. */
+
+        .pos-1 { transform: translate(-50%, -50%) translateY(-210px); } /* Top */
+        .pos-2 { transform: translate(-50%, -50%) translate(180px, -105px); } /* Top Right */
+        .pos-3 { transform: translate(-50%, -50%) translate(180px, 105px); } /* Bottom Right */
+        .pos-4 { transform: translate(-50%, -50%) translateY(210px); } /* Bottom */
+        .pos-5 { transform: translate(-50%, -50%) translate(-180px, 105px); } /* Bottom Left */
+        .pos-6 { transform: translate(-50%, -50%) translate(-180px, -105px); } /* Top Left */
+
+        /* Decorative Ribbons */
+        .ribbon {
+            position: absolute;
+            width: 50px;
+            height: 140px;
+            background: linear-gradient(90deg, rgba(78, 205, 196, 0.1), rgba(255, 107, 107, 0.3)); 
+            z-index: 5;
+            /* Position from center like hexes */
+            top: 50%;
+            left: 50%;
+            transform-origin: center top; /* Rotate from center point */
+            clip-path: polygon(0% 0%, 100% 0%, 80% 100%, 20% 100%);
+            box-shadow: 0 0 10px rgba(78, 205, 196, 0.2);
+        }
+
+        /* Move ribbons to center and rotate */
+        .r1 { transform: translate(-50%, -50%) rotate(0deg) translateY(-140px); }
+        .r2 { transform: translate(-50%, -50%) rotate(60deg) translateY(-140px); }
+        .r3 { transform: translate(-50%, -50%) rotate(120deg) translateY(-140px); }
+        .r4 { transform: translate(-50%, -50%) rotate(180deg) translateY(-140px); }
+        .r5 { transform: translate(-50%, -50%) rotate(240deg) translateY(-140px); }
+        .r6 { transform: translate(-50%, -50%) rotate(300deg) translateY(-140px); }
+
+        .flow-path {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 500px;
+            height: 500px;
+            pointer-events: none;
+            z-index: 25;
+        }
+        .flow-svg { width: 100%; height: 100%; }
+        
+        /* ANIMATED ARROW */
+        .arrow-line {
+            fill: none;
+            stroke: var(--secondary);
+            stroke-width: 2px;
+            stroke-dasharray: 10, 6;
+            opacity: 0.6;
+            filter: drop-shadow(0 0 5px var(--secondary));
+            animation: flowAnimation 20s linear infinite;
+        }
+
+        @keyframes flowAnimation {
+            from { stroke-dashoffset: 200; }
+            to { stroke-dashoffset: 0; }
+        }
+
+        .hex-content {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 5px;
+            box-sizing: border-box;
+            opacity: 1;
+            background: rgba(0, 0, 0, 0.95); 
+            z-index: 30;
+            pointer-events: none; /* Let clicks pass through if needed */
+        }
+        
+        .hex-content h4 {
+            margin: 0 0 2px 0;
+            font-size: 0.8rem;
+            color: var(--secondary);
+            text-transform: uppercase;
+            font-weight: 800;
+            line-height: 1.1;
+            font-family: 'Fredoka', sans-serif;
+        }
+        .hex-content p {
+            margin: 0;
+            font-size: 0.7rem;
+            color: #fff;
+            line-height: 1.1;
+        }
+
+        @media (max-width: 600px) {
+            .inner-diagram-box { transform: scale(0.65); height: 400px; }
+            .diagram-title { font-size: 1.4rem; }
+            header h1 { font-size: 2rem; }
+            .pos-1 { transform: translate(-50%, -50%) translateY(-210px); } /* Keep scale logic simple */
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <h1><i class="fas fa-shield-alt"></i> Pay Smart</h1>
+        </div>
+    </header>
+
+    <!-- ========================================= -->
+    <!-- AWARENESS TIPS SECTION (FULL)            -->
+    <!-- ========================================= -->
+    <section id="tips">
+        <h2><i class="fas fa-lightbulb"></i> Awareness Tips</h2>
+
+        <!-- PART 1: DOS AND DON'TS -->
+        <div class="grid">
+            <!-- DOS CARD -->
+            <div class="card">
+                <i class="fas fa-check-circle" style="font-size: 3rem; color: #2ecc71;"></i>
+                <h3>✅ Dos (Safety Practices)</h3>
+                <ul class="dos-donts-list">
+                    <li><i class="fas fa-check text-green"></i> Use strong and unique passwords for banking apps.</li>
+                    <li><i class="fas fa-check text-green"></i> Enable Two-Factor Authentication (2FA) wherever possible.</li>
+                    <li><i class="fas fa-check text-green"></i> Always verify the merchant details before paying.</li>
+                    <li><i class="fas fa-check text-green"></i> Keep your mobile operating system and apps updated.</li>
+                    <li><i class="fas fa-check text-green"></i> Check your bank statements regularly for any unauthorized transactions.</li>
+                    <li><i class="fas fa-check text-green"></i> Lock your phone screen with a strong PIN or biometrics.</li>
+                </ul>
+            </div>
+
+            <!-- DON'TS CARD -->
+            <div class="card">
+                <i class="fas fa-times-circle" style="font-size: 3rem; color: #e74c3c;"></i>
+                <h3>❌ Don'ts (What to Avoid)</h3>
+                <ul class="dos-donts-list">
+                    <li><i class="fas fa-times text-red"></i> <b>Never</b> share your OTP, UPI PIN, or CVV with anyone.</li>
+                    <li><i class="fas fa-times text-red"></i> Do not click on suspicious links in SMS or emails.</li>
+                    <li><i class="fas fa-times text-red"></i> Avoid using public Wi-Fi for making financial transactions.</li>
+                    <li><i class="fas fa-times text-red"></i> Do not save your card details on unknown or unsecure websites.</li>
+                    <li><i class="fas fa-times text-red"></i> Never grant screen sharing access to unknown callers claiming to be bank officials.</li>
+                    <li><i class="fas fa-times text-red"></i> Do not respond to threats of account closure via phone calls.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ========================================= -->
+        /* INTEGRATED DIAGRAM (CENTERED & FIXED)     */
+        /* ========================================= */
+        
+        <div class="diagram-wrapper diagram-container-context">
+            <h3 class="diagram-title">⚙️ Pay Smart Awareness Cycle</h3>
+            <p style="text-align:center; color: #94a3b8; margin-bottom: 20px; font-size: 0.9rem;">The continuous process of staying secure.</p>
+            
+            <div class="inner-diagram-box">
+                
+                <!-- ANIMATED FLOW ARROW -->
+                <div class="flow-path">
+                    <svg class="flow-svg" viewBox="0 0 100 100">
+                        <defs>
+                            <marker id="head" markerWidth="4" markerHeight="4" refX="2" refY="2" orient="auto">
+                                <path d="M0,0 L4,2 L0,4 Z" fill="#4ecdc4" />
+                            </marker>
+                        </defs>
+                        <!-- Circle radius 40, center 50,50 -->
+                        <path d="M 50,10 A 40,40 0 1,1 49.9,10" class="arrow-line" marker-end="url(#head)" />
+                    </svg>
+                </div>
+
+                <!-- Center Hexagon -->
+                <div class="hex center-hex">
+                    PAY<br>SMART<br>AWARENESS
+                </div>
+
+                <!-- Ribbons -->
+                <div class="ribbon r1"></div>
+                <div class="ribbon r2"></div>
+                <div class="ribbon r3"></div>
+                <div class="ribbon r4"></div>
+                <div class="ribbon r5"></div>
+                <div class="ribbon r6"></div>
+
+                <!-- Outer Hexagons (Project Specific Content) -->
+                <div class="hex outer-hex pos-1">
+                    <div class="hex-content">
+                        <h4>IDENTIFY</h4>
+                        <p>Recognize phishing calls, scam links, and fake UPI requests.</p>
+                    </div>
+                </div>
+
+                <div class="hex outer-hex pos-2">
+                    <div class="hex-content">
+                        <h4>LEARN</h4>
+                        <p>Understand safe practices: OTP secrecy, strong passwords, 2FA.</p>
+                    </div>
+                </div>
+
+                <div class="hex outer-hex pos-3">
+                    <div class="hex-content">
+                        <h4>PRACTICE</h4>
+                        <p>Use official apps, update software regularly, avoid public Wi-Fi.</p>
+                    </div>
+                </div>
+
+                <div class="hex outer-hex pos-4">
+                    <div class="hex-content">
+                        <h4>VERIFY</h4>
+                        <p>Double-check merchant details and payment amount before confirming.</p>
+                    </div>
+                </div>
+
+                <div class="hex outer-hex pos-5">
+                    <div class="hex-content">
+                        <h4>REPORT</h4>
+                        <p>Call 1930 or bank helpline immediately if fraud occurs.</p>
+                    </div>
+                </div>
+
+                <div class="hex outer-hex pos-6">
+                    <div class="hex-content">
+                        <h4>UPDATE</h4>
+                        <p>Stay informed about new frauds and security guidelines.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- PART 2: IMPLEMENTATION STEPS -->
+        <div class="card" style="margin-top: 2rem; text-align: left;">
+            <h3><i class="fas fa-cogs"></i> Implementation Steps: How to Stay Safe</h3>
+            <ol class="steps-ol">
+                <li><b>Download Official Apps Only:</b> Always download payment apps from official app stores (Google Play, App Store) and verify the developer name.</li>
+                <li><b>Set Transaction Limits:</b> Set a daily transaction limit in your UPI app or bank account to minimize loss in case of a hack.</li>
+                <li><b>Link Primary Bank Account Cautiously:</b> Consider keeping a separate account with limited balance for digital payments rather than your main savings account.</li>
+                <li><b>Report Immediately:</b> If you lose your phone or suspect a fraud, immediately call your bank to block the account and use the 'Report' feature in the UPI app.</li>
+                <li><b>Educate Family Members:</b> Ensure that elderly family members and children are aware of the basics of digital hygiene and phishing scams.</li>
+            </ol>
+        </div>
+
+        <!-- PART 3: SEE IT IN ACTION (VIDEOS) -->
+        <h3 style="text-align: center; margin-top: 3rem; font-size: 2rem; color: #ff6b6b;">
+            <i class="fas fa-play-circle"></i> See it in Action
+        </h3>
+        <p style="text-align: center; margin-bottom: 2rem;">Watch this video to understand digital payment safety better.</p>
+
+        <div class="video-action-grid">
+            <a href="https://www.youtube.com/watch?v=Nq1eq2S9iRQ" target="_blank" class="video-card">
+                <div class="video-thumb-container">
+                    <img src="https://img.youtube.com/vi/Nq1eq2S9iRQ/maxresdefault.jpg" class="video-thumb-img" alt="Digital Payment Safety">
+                    <div class="play-icon-big"><i class="fas fa-play" style="margin-left:5px;"></i></div>
+                </div>
+                <div class="video-info">
+                    <h4>Digital Payment Safety Guide</h4>
+                    <p>Comprehensive guide on how to protect your money while using UPI and other digital modes.</p>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pay-footer">
+      <div class="footer-container">
+        <div class="footer-box">
+          <h3>🛡️ Pay Smart</h3>
+          <p>Community awareness for secure digital payments.</p>
+        </div>
+        <div class="footer-box">
+          <h4>Connect</h4>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 <b>Pay Smart</b> — Digital Payment Awareness Program
+      </div>
+    </footer>
+
+</body>
+</html>
